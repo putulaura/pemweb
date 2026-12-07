@@ -52,7 +52,7 @@ def detail_matkul(kode: str):
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
-@app.post("/matkul", status_code=201)
+@app.post("/matkul", status_code=201, response_model=MatkulOut)
 def tambah_matkul(matkul: MatkulIn):
     for m in DATA:
         if m["kode"] == matkul.kode:
