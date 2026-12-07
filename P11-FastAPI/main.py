@@ -16,6 +16,11 @@ class MatkulIn(BaseModel):
     nama: str
     sks: int = Field(gt=0)
 
+class MatkulOut(BaseModel):
+    kode: str
+    nama: str
+    sks: int
+
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
     {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
