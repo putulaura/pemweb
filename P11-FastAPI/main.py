@@ -11,6 +11,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+class MatkulIn(BaseModel):
+    kode: str
+    nama: str
+    sks: int = Field(gt=0)
+
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
     {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
@@ -42,5 +47,17 @@ def detail_matkul(kode: str):
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
+@app.post("/matkul", status_code=201)
+def tambah_matkul(matkul: MatkulIn):
+    for m in DATA:
+        if m["kode"] == matkul.kode:
+            raise HTTPException(
+                status_code=409,
+                detail="Kode mata kuliah sudah tersedia"
+            )
+
+    DATA.append(matkul.model_dump())
+    return matkul
+
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
