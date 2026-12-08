@@ -61,3 +61,17 @@ JOIN mahasiswa m ON k.mahasiswa_id = m.id
 JOIN matkul mk ON k.matkul_id = mk.id
 WHERE m.nim = '124140021'
 AND k.semester = 3;
+
+-- Bagian 1 Nomor 3: Menampilkan seluruh KRS semester 3
+
+SELECT
+    m.nim,
+    m.nama,
+    mk.kode,
+    mk.nama AS mata_kuliah,
+    mk.sks,
+    k.semester
+FROM krs k
+JOIN mahasiswa m ON k.mahasiswa_id = m.id
+JOIN matkul mk ON k.matkul_id = mk.id
+WHERE k.semester = 3;
