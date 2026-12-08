@@ -36,3 +36,28 @@ INSERT INTO matkul (kode, nama, sks) VALUES
 INSERT INTO krs (mahasiswa_id, matkul_id, semester) VALUES
   (1, 1, 3), (1, 2, 3), (1, 3, 3),
   (2, 1, 3), (2, 4, 3), (3, 3, 3);
+
+-- Bagian 1 Nomor 2: Menambahkan mahasiswa dan mengambil 3 mata kuliah
+
+INSERT INTO mahasiswa (nim, nama)
+VALUES ('124140021', 'Putu Laura Claudia Ardani');
+
+INSERT INTO krs (mahasiswa_id, matkul_id, semester)
+SELECT m.id, mk.id, 3
+FROM mahasiswa m
+CROSS JOIN matkul mk
+WHERE m.nim = '124140021'
+AND mk.kode IN (
+    'IF25-22014',
+    'IF25-22017',
+    'IF25-21012'
+);
+
+-- Mengecek KRS mahasiswa semester 3
+SELECT m.nim, m.nama, mk.kode,
+       mk.nama AS mata_kuliah, mk.sks, k.semester
+FROM krs k
+JOIN mahasiswa m ON k.mahasiswa_id = m.id
+JOIN matkul mk ON k.matkul_id = mk.id
+WHERE m.nim = '124140021'
+AND k.semester = 3;
