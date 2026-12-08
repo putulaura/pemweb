@@ -12,8 +12,8 @@ app.add_middleware(
 )
 
 class MatkulIn(BaseModel):
-    kode: str
-    nama: str
+    kode: str = Field(min_length=1)
+    nama: str = Field(min_length=1)
     sks: int = Field(gt=0)
 
 class MatkulOut(BaseModel):
